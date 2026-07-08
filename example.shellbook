@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "metadata": {
+    "createdAt": "2026-07-07T10:00:00Z",
+    "lastModifiedAt": "2026-07-07T10:00:00Z"
+  },
+  "lines": [
+    {
+      "id": "line-001",
+      "content": "echo Hello from Shell Notebook!",
+      "locked": false,
+      "masks": [],
+      "executions": []
+    },
+    {
+      "id": "line-002",
+      "content": "date",
+      "locked": false,
+      "masks": [],
+      "executions": []
+    },
+    {
+      "id": "line-003",
+      "content": "export API_KEY=sk-secret-12345-abcde",
+      "locked": true,
+      "masks": [{ "start": 15, "end": 37 }],
+      "executions": []
+    },
+    {
+      "id": "line-004",
+      "content": "ls -la",
+      "locked": false,
+      "masks": [],
+      "executions": []
+    }
+  ],
+  "sshProfile": null
+}

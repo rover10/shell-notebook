@@ -1,0 +1,9 @@
+.vscode/**
+node_modules/**
+src/**
+!src/webview/assets/**
+.gitignore
+webpack.config.js
+tsconfig.json
+**/*.ts
+**/*.map

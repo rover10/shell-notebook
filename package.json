@@ -1,0 +1,157 @@
+{
+  "name": "shell-notebook",
+  "displayName": "Shell Notebook",
+  "description": "A custom text editor for running shell commands with SSH support, secret masking, and line locking",
+  "version": "0.1.0",
+  "publisher": "shell-notebook",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "shellNotebook",
+          "title": "Shell Notebook",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "shellNotebook": [
+        {
+          "id": "shellNotebook.files",
+          "name": "Shell Notebooks"
+        },
+        {
+          "id": "shellNotebook.sshStatus",
+          "name": "SSH Connection"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "shellNotebook.files",
+        "contents": "No .shellbook files found in this workspace.\n[Create New Shell Notebook](command:shellNotebook.newFile)\n[Open Shell Notebook](command:shellNotebook.openFile)"
+      },
+      {
+        "view": "shellNotebook.sshStatus",
+        "contents": "Not connected to any SSH host.\n[Connect SSH](command:shellNotebook.connectSSH)"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "shellNotebook.editor",
+        "displayName": "Shell Notebook Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.shellbook"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "shellNotebook.newFile",
+        "title": "New File",
+        "category": "Shell Notebook",
+        "icon": "$(add)"
+      },
+      {
+        "command": "shellNotebook.openFile",
+        "title": "Open File",
+        "category": "Shell Notebook",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "shellNotebook.connectSSH",
+        "title": "Connect SSH",
+        "category": "Shell Notebook",
+        "icon": "$(remote)"
+      },
+      {
+        "command": "shellNotebook.disconnectSSH",
+        "title": "Disconnect SSH",
+        "category": "Shell Notebook",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "shellNotebook.refreshFiles",
+        "title": "Refresh",
+        "category": "Shell Notebook",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "shellNotebook.newFile",
+          "when": "view == shellNotebook.files",
+          "group": "navigation"
+        },
+        {
+          "command": "shellNotebook.refreshFiles",
+          "when": "view == shellNotebook.files",
+          "group": "navigation"
+        },
+        {
+          "command": "shellNotebook.connectSSH",
+          "when": "view == shellNotebook.sshStatus",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "shellNotebook.runLine",
+        "key": "ctrl+enter",
+        "when": "activeCustomEditorId == 'shellNotebook.editor'"
+      },
+      {
+        "command": "shellNotebook.maskSelection",
+        "key": "ctrl+shift+m",
+        "when": "activeCustomEditorId == 'shellNotebook.editor'"
+      }
+    ],
+    "languages": [
+      {
+        "id": "shellbook",
+        "extensions": [
+          ".shellbook"
+        ],
+        "aliases": [
+          "Shell Notebook"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "webpack --mode production",
+    "watch": "webpack --mode development --watch",
+    "package": "vsce package",
+    "lint": "eslint src --ext ts"
+  },
+  "dependencies": {
+    "ssh2": "^1.15.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/ssh2": "^1.15.0",
+    "@types/uuid": "^9.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^3.9.2",
+    "sharp": "^0.35.3",
+    "ts-loader": "^9.5.0",
+    "typescript": "^5.3.0",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  }
+}
