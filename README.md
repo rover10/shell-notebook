@@ -58,21 +58,77 @@ Shell Notebook uses `.shellbook` files (JSON format) that store:
 - Full execution history per line
 - SSH profile (if configured)
 
+## Installation from Source
+
+### Prerequisites
+
+- [VS Code](https://code.visualstudio.com/) 1.80.0 or higher
+- [Node.js](https://nodejs.org/) (LTS recommended)
+- npm (comes with Node.js)
+
+### Steps
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/your-org/shell-notebook.git
+   cd shell-notebook
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+3. **Build the extension**
+
+   ```bash
+   npm run compile
+   ```
+
+4. **Package as a `.vsix` file**
+
+   ```bash
+   npm run package
+   ```
+
+   This produces `shell-notebook-0.1.0.vsix` in the project root.
+
+5. **Install the `.vsix` in VS Code**
+
+   Using the CLI:
+
+   ```bash
+   code --install-extension shell-notebook-0.1.0.vsix
+   ```
+
+   Or via the UI:
+   - Open VS Code
+   - Go to **Extensions** (Ctrl+Shift+X)
+   - Click the `···` menu at the top of the Extensions pane
+   - Select **Install from VSIX...**
+   - Choose the generated `.vsix` file
+
+6. **Reload VS Code** — the extension activates automatically for `.shellbook` files.
+
 ## Development
 
 ```bash
 # Install dependencies
 npm install
 
-# Compile
+# Compile (production build)
 npm run compile
 
-# Watch mode
+# Watch mode (rebuilds on file changes)
 npm run watch
 
 # Launch in VS Code Extension Development Host
 # Press F5 in VS Code
 ```
+
+> **Tip:** During development, use `F5` to launch the Extension Development Host — this loads the extension from source without needing to package or install a `.vsix`.
 
 ## Requirements
 
